@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Umut Çakıcı — AI-Native Products &amp; Automations</title>
+<style>
+  @page {
+    size: A4;
+    margin: 11mm 12mm;
+  }
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --emerald: #047857;
+    --emerald-soft: #ecfdf5;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    font-size: 14.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 18px 40px;
+  }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 780px;
+    margin-bottom: 16px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #f1f5f9;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    text-decoration: none;
+  }
+  .pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .stat-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    white-space: nowrap;
+  }
+  .tag.blue {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  h2 {
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .subline {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .shot-wrap {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+  }
+  .shot-wrap.light {
+    background: #f1f5f9;
+  }
+  .shot-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .phone-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .phone-pair .shot-wrap {
+    border-radius: 10px;
+  }
+  .kv-list {
+    display: grid;
+    gap: 10px;
+  }
+  .kv {
+    border-left: 3px solid var(--accent);
+    padding-left: 11px;
+  }
+  .kv-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .kv p {
+    font-size: 13.5px;
+    color: #1e293b;
+  }
+  .stack-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .links-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .btn-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid #bfdbfe;
+    background: var(--accent-soft);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+    align-items: stretch;
+  }
+  .flow-step {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 10px;
+  }
+  .flow-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+  .flow-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .flow-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.38;
+  }
+  .cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .mini-card {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .mini-card h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .mini-card p {
+    font-size: 12.8px;
+    color: #334155;
+    line-height: 1.44;
+  }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .cols-3 { grid-template-columns: 1fr; }
+    h1 { font-size: 23px; }
+  }
+  @media print {
+    body { background: #ffffff; font-size: 11px; line-height: 1.34; }
+    .wrap { max-width: 100%; padding: 0; }
+    .card, .hero, .stat { box-shadow: none; }
+    .hero { padding: 12px 14px; margin-bottom: 8px; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .hero-sub { font-size: 11.5px; margin-bottom: 8px; }
+    .stats-row { grid-template-columns: repeat(4, 1fr); margin-bottom: 8px; gap: 6px; }
+    .stat { padding: 8px 10px; }
+    .stat-val { font-size: 13.5px; }
+    .stat-lbl { font-size: 10.5px; }
+    .card { padding: 12px 14px; margin-bottom: 9px; }
+    .card-head { margin-bottom: 7px; }
+    h2 { font-size: 14.5px; }
+    .grid-2 { grid-template-columns: 1.15fr 1fr; gap: 12px; }
+    .kv p { font-size: 11px; }
+    .phone-pair img { max-height: 205px; width: auto; margin: 0 auto; }
+    .shot-wrap img { max-height: 200px; object-fit: cover; }
+    .flow { grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
+    .flow-step { padding: 7px; }
+    .cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mini-card { padding: 10px; }
+    .mini-card h3 { font-size: 12px; }
+    .mini-card p { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker">Umut Çakıcı · AI-Native Product &amp; Automation Portfolio</div>
+      <h1>Live Products &amp; Automations Built Without Developer Support</h1>
+      <p class="hero-sub">
+        Independent product builder taking ideas from problem framing to working MVPs, cloud automations, and live user testing — built in under three months by directing multi-agent AI workflows (Claude Code, OpenAI Codex, Gemini) and verifying every flow firsthand.
+      </p>
+      <div class="pills">
+        <span class="pill">Belgrade, Serbia (CET · Fully Remote)</span>
+        <a class="pill" href="https://popustomat.com" target="_blank">popustomat.com</a>
+        <a class="pill" href="https://github.com/6259mzds4r-cmyk" target="_blank">github.com/6259mzds4r-cmyk</a>
+        <a class="pill" href="https://www.linkedin.com/in/umutxcakici" target="_blank">linkedin.com/in/umutxcakici</a>
+        <a class="pill" href="mailto:umutcakicix@outlook.com">umutcakicix@outlook.com</a>
+      </div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat">
+        <div class="stat-val">popustomat.com</div>
+        <div class="stat-lbl">Live regional deal platform &amp; Telegram Mini App</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">Cloud Pipeline</div>
+        <div class="stat-lbl">Automated tracking, translation &amp; channel bots</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">Sıhhiye App</div>
+        <div class="stat-lbl">Consumer health app in TestFlight beta</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">&lt; 3 Months</div>
+        <div class="stat-lbl">Zero to live MVPs via AI agent workflows</div>
+      </div>
+    </section>
+
+    <!-- PROJECT 1 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2>1. Popustomat — Regional Deal Platform &amp; Telegram Mini App</h2>
+          <div class="subline">Live consumer web app &amp; Telegram Mini App in active early testing (~1 month live)</div>
+        </div>
+        <span class="tag">Live · Early Testing</span>
+      </div>
+      <div class="grid-2">
+        <div class="kv-list">
+          <div class="kv">
+            <div class="kv-title">The Problem</div>
+            <p>Online shoppers regularly encounter misleading discounts across fragmented local and international stores, with no simple way to spot verified price drops in one place.</p>
+          </div>
+          <div class="kv">
+            <div class="kv-title">How I Built &amp; Iterated</div>
+            <p>Framed the mobile-first UX, directed Claude Code, Codex, and Gemini agents to build the web storefront and Telegram Mini App (<code>@Popustomat_bot</code>), and connected PostHog to iterate based on real click behavior.</p>
+          </div>
+          <div class="kv">
+            <div class="kv-title">Current Traction</div>
+            <p>Live at <code>popustomat.com</code> and approved across multiple affiliate networks (including AliExpress, Dognet, CJ, and Admitad/Mitgo), paired with automated deal alerts on Telegram, Viber, and WhatsApp.</p>
+          </div>
+          <div class="links-bar">
+            <a class="btn-link" href="https://popustomat.com" target="_blank">Open popustomat.com ↗</a>
+            <a class="btn-link" href="https://t.me/Popustomat_bot" target="_blank">Open @Popustomat_bot ↗</a>
+          </div>
+        </div>
+        <div class="shot-wrap">
+          <img src="assets/popustomat.jpg" alt="Popustomat live web storefront">
+        </div>
+      </div>
+      <div class="stack-chips">
+        <span class="chip">Claude Code</span>
+        <span class="chip">OpenAI Codex (GPT-6.3)</span>
+        <span class="chip">Gemini (Antigravity)</span>
+        <span class="chip">Telegram Mini App</span>
+        <span class="chip">PostHog Analytics</span>
+        <span class="chip">GitHub Pages</span>
+      </div>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2>2. Automated Price-Tracking, Translation &amp; Channel Bots</h2>
+          <div class="subline">The cloud automation engine running behind Popustomat with strict cost guardrails</div>
+        </div>
+        <span class="tag blue">Cloud Pipeline · Active Testing</span>
+      </div>
+      <p style="font-size: 13.5px; color: #334155;">
+        I avoid wasting LLM tokens on mechanical work: scheduled scripts handle data collection and filtering, while AI translation runs only on unseen titles under hard monthly spending limits.
+      </p>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">01 · CHECK</div>
+          <div class="flow-title">Feasibility First</div>
+          <div class="flow-desc">Verify store structure and feeds early before investing build time.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">02 · COLLECT</div>
+          <div class="flow-title">Cloud Run Jobs</div>
+          <div class="flow-desc">Scheduled Google Cloud jobs pull and normalize product offers automatically.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">03 · STORE</div>
+          <div class="flow-title">BigQuery History</div>
+          <div class="flow-desc">Price observations are logged over time to distinguish real drops from inflated prices.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">04 · TRANSLATE</div>
+          <div class="flow-title">Vertex AI + NMT</div>
+          <div class="flow-desc">Cached multilingual localization with automatic fallback and strict spend limits.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">05 · PUBLISH</div>
+          <div class="flow-title">Channel Bots</div>
+          <div class="flow-desc">Approved affiliate deals post automatically with clean media to Telegram, Viber &amp; WhatsApp.</div>
+        </div>
+      </div>
+      <div class="stack-chips">
+        <span class="chip">Google Cloud Run</span>
+        <span class="chip">BigQuery</span>
+        <span class="chip">Vertex AI</span>
+        <span class="chip">Scheduled Automation</span>
+        <span class="chip">Telegram / Viber / WhatsApp Bots</span>
+      </div>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2>3. Sıhhiye — Consumer Health Tech App (iOS / Android / Web)</h2>
+          <div class="subline">Medication tracking &amp; reminder app · In private TestFlight beta, preparing for App Store</div>
+        </div>
+        <span class="tag">TestFlight Beta · App Store Prep</span>
+      </div>
+      <div class="grid-2">
+        <div class="kv-list">
+          <div class="kv">
+            <div class="kv-title">The Problem</div>
+            <p>Most medication apps overwhelm users with account walls, clutter, and weak reminders — causing missed doses, especially for less tech-savvy users.</p>
+          </div>
+          <div class="kv">
+            <div class="kv-title">Product &amp; UX Execution</div>
+            <p>Designed around calm clarity: zero sign-up friction, offline-first local storage, high-contrast typography, single-tap dose logging, reliable alerts, and QR device-to-device transfer.</p>
+          </div>
+          <div class="kv">
+            <div class="kv-title">Current Status</div>
+            <p>Built with Expo React Native (AI-directed); actively used in private TestFlight beta while finishing final Apple App Store release preparations.</p>
+          </div>
+        </div>
+        <div class="phone-pair">
+          <div class="shot-wrap light">
+            <img src="assets/sihhiye_home.jpg" alt="Sıhhiye daily medication tracker screen">
+          </div>
+          <div class="shot-wrap light">
+            <img src="assets/sihhiye_reminders.jpg" alt="Sıhhiye medication reminder setup screen">
+          </div>
+        </div>
+      </div>
+      <div class="stack-chips">
+        <span class="chip">Expo React Native</span>
+        <span class="chip">Offline-First UX</span>
+        <span class="chip">TestFlight Beta</span>
+        <span class="chip">App Store Prep</span>
+      </div>
+    </article>
+
+    <!-- PRODUCT DECISIONS -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2>Product Decisions &amp; What I Cut Early</h2>
+          <div class="subline">Real judgment calls made while building and testing — knowing when NOT to build</div>
+        </div>
+      </div>
+      <div class="cols-3">
+        <div class="mini-card">
+          <h3>1. Met Users Inside Telegram</h3>
+          <p>Built a native Telegram Mini App and automated messaging bots for Popustomat instead of wasting weeks trying to force early shoppers into a standalone app download.</p>
+        </div>
+        <div class="mini-card">
+          <h3>2. Cut Sign-Up Walls Completely</h3>
+          <p>Removed account creation and cloud logins from Sıhhiye in favor of offline-first storage and QR transfer so users log a dose in one tap without friction.</p>
+        </div>
+        <div class="mini-card">
+          <h3>3. Killed Extra Scope Early</h3>
+          <p>Paused building a browser extension and expanding into extra regions until core conversion and retention loops prove themselves in early testing first.</p>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      Umut Çakıcı · Belgrade, Serbia (CET) · umutcakicix@outlook.com · linkedin.com/in/umutxcakici · github.com/6259mzds4r-cmyk
+    </footer>
+  </div>
+</body>
+</html>
