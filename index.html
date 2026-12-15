@@ -1,9 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<script>
+(function () {
+  var lang = "";
+  try {
+    var q = new URLSearchParams(window.location.search).get("lang");
+    if (q === "tr" || q === "en") {
+      lang = q;
+      localStorage.setItem("umut_portfolio_lang", lang);
+    } else {
+      var saved = localStorage.getItem("umut_portfolio_lang");
+      if (saved === "tr" || saved === "en") {
+        lang = saved;
+      }
+    }
+  } catch (e) {}
+  if (!lang) {
+    var nav = (navigator.language || "").toLowerCase();
+    lang = nav.indexOf("tr") === 0 ? "tr" : "en";
+  }
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.lang = lang;
+})();
+</script>
 <title>Umut Çakıcı — Projects and Automations</title>
 <style>
   @page {
@@ -34,6 +57,10 @@
     font-size: 14.5px;
     -webkit-font-smoothing: antialiased;
   }
+  html[data-lang="en"] [data-lang="tr"],
+  html[data-lang="tr"] [data-lang="en"] {
+    display: none !important;
+  }
   .wrap {
     max-width: 980px;
     margin: 0 auto;
@@ -46,6 +73,14 @@
     padding: 24px;
     margin-bottom: 18px;
   }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
   .kicker {
     display: inline-block;
     font-size: 11.5px;
@@ -56,7 +91,36 @@
     background: var(--accent-soft);
     padding: 4px 10px;
     border-radius: 999px;
-    margin-bottom: 10px;
+  }
+  .lang-sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #f1f5f9;
+  }
+  .lang-sw button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    min-height: 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-sw button[aria-pressed="true"] {
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .lang-sw button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   h1 {
     font-size: 28px;
@@ -291,6 +355,14 @@
     font-size: 12px;
     color: var(--muted);
     margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+  footer a {
+    color: var(--muted);
+    text-underline-offset: 2px;
   }
   @media (max-width: 600px) {
     .stats-row { grid-template-columns: repeat(2, 1fr); }
@@ -300,6 +372,7 @@
     h1 { font-size: 23px; }
   }
   @media print {
+    .lang-sw { display: none !important; }
     body { background: #ffffff; font-size: 11px; line-height: 1.34; }
     .wrap { max-width: 100%; padding: 0; }
     .card, .hero, .stat { box-shadow: none; }
@@ -328,16 +401,33 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="kicker">Umut Çakıcı · Product &amp; Automation Portfolio</div>
-      <h1>Projects and Automations I Built</h1>
-      <p class="hero-sub">
-        I started building digital products from scratch less than three months ago in my free time after work. I don't write code by hand. Instead, I figure out the problem, guide AI coding agents (Claude Code, Codex, and Gemini) to build and fix things, test every screen myself, and keep shipping.
+      <div class="hero-top">
+        <div class="kicker">
+          <span data-lang="en">Umut Çakıcı · Product &amp; Automation Portfolio</span>
+          <span data-lang="tr">Umut Çakıcı · Ürün ve Otomasyon Portföyü</span>
+        </div>
+        <div class="lang-sw" role="group" aria-label="Language / Dil">
+          <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        </div>
+      </div>
+
+      <h1 data-lang="en">Projects and Automations I Built</h1>
+      <h1 data-lang="tr">Kurduğum Ürünler ve Otomasyonlar</h1>
+
+      <p class="hero-sub" data-lang="en">
+        Solo founder building digital products from idea to live release without hand-writing code. I frame the problem, steer AI coding agents (Claude Code, Codex, Gemini) to build and fix, test every screen myself, and ship.
       </p>
+      <p class="hero-sub" data-lang="tr">
+        Dijital ürünleri fikirden canlıya tek başıma kuruyorum. Elle kod yazmak yerine sorunu çerçeveliyor, Claude Code, Codex ve Gemini ajanlarını yönlendirerek ürünleri inşa ettiriyor, her ekranı kendim test edip yayına alıyorum.
+      </p>
+
       <div class="pills">
-        <span class="pill">Belgrade, Serbia · Open to Remote</span>
-        <a class="pill" href="https://popustomat.com" target="_blank">popustomat.com</a>
-        <a class="pill" href="https://github.com/umutcakici" target="_blank">github.com/umutcakici</a>
-        <a class="pill" href="https://www.linkedin.com/in/umutxcakici" target="_blank">linkedin.com/in/umutxcakici</a>
+        <span class="pill" data-lang="en">Belgrade, Serbia · Open to Remote</span>
+        <span class="pill" data-lang="tr">Belgrad, Sırbistan · Uzaktan Çalışmaya Açık</span>
+        <a class="pill" href="https://popustomat.com" target="_blank" rel="noopener noreferrer">popustomat.com</a>
+        <a class="pill" href="https://github.com/umutcakici" target="_blank" rel="noopener noreferrer">github.com/umutcakici</a>
+        <a class="pill" href="https://www.linkedin.com/in/umutxcakici" target="_blank" rel="noopener noreferrer">linkedin.com/in/umutxcakici</a>
         <a class="pill" href="mailto:umutcakicix@outlook.com">umutcakicix@outlook.com</a>
       </div>
     </section>
@@ -345,19 +435,25 @@
     <section class="stats-row">
       <div class="stat">
         <div class="stat-val">popustomat.com</div>
-        <div class="stat-lbl">Live web app &amp; Telegram Mini App in early testing</div>
+        <div class="stat-lbl" data-lang="en">Live web app &amp; Telegram Mini App in early testing</div>
+        <div class="stat-lbl" data-lang="tr">Erken testte canlı web uygulaması ve Telegram Mini App</div>
       </div>
       <div class="stat">
-        <div class="stat-val">Cloud Automation</div>
-        <div class="stat-lbl">Price tracking, translation &amp; channel bots</div>
+        <div class="stat-val" data-lang="en">Cloud Automation</div>
+        <div class="stat-val" data-lang="tr">Bulut Otomasyonu</div>
+        <div class="stat-lbl" data-lang="en">Price tracking, translation &amp; channel bots</div>
+        <div class="stat-lbl" data-lang="tr">Fiyat takibi, çeviri ve kanal botları</div>
       </div>
       <div class="stat">
         <div class="stat-val">Sıhhiye</div>
-        <div class="stat-lbl">Health tech mobile app in private TestFlight beta</div>
+        <div class="stat-lbl" data-lang="en">Health tech mobile app in private TestFlight beta</div>
+        <div class="stat-lbl" data-lang="tr">Kapalı TestFlight beta aşamasında sağlık uygulaması</div>
       </div>
       <div class="stat">
-        <div class="stat-val">&lt; 3 Months</div>
-        <div class="stat-lbl">From zero to real products built with AI agents</div>
+        <div class="stat-val" data-lang="en">Solo · AI-Native</div>
+        <div class="stat-val" data-lang="tr">Tek Kurucu · Yapay Zekâ</div>
+        <div class="stat-lbl" data-lang="en">From idea to live products by steering AI agents</div>
+        <div class="stat-lbl" data-lang="tr">Fikirden canlıya ajan yönlendirmesiyle kurulan ürünler</div>
       </div>
     </section>
 
@@ -365,28 +461,39 @@
     <article class="card">
       <div class="card-head">
         <div>
-          <h2>1. Popustomat: Regional Deal Platform &amp; Telegram Mini App</h2>
-          <div class="subline">Live mobile web app and Telegram Mini App in active early testing (~1 month live)</div>
+          <h2 data-lang="en">1. Popustomat: Regional Deal Platform &amp; Telegram Mini App</h2>
+          <h2 data-lang="tr">1. Popustomat: Bölgesel Fırsat Platformu ve Telegram Mini App</h2>
+          <div class="subline" data-lang="en">Live mobile web app and Telegram Mini App in active early testing</div>
+          <div class="subline" data-lang="tr">Aktif erken testte canlı mobil web uygulaması ve Telegram Mini App</div>
         </div>
-        <span class="tag">Live · Early Testing</span>
+        <span class="tag" data-lang="en">Live · Early Testing</span>
+        <span class="tag" data-lang="tr">Canlı · Erken Test</span>
       </div>
       <div class="grid-2">
         <div class="kv-list">
           <div class="kv">
-            <div class="kv-title">The Problem</div>
-            <p>Online shoppers constantly run into fake discounts across scattered local and international stores, with no quick way to tell if a sale price is actually real.</p>
+            <div class="kv-title" data-lang="en">The Problem</div>
+            <div class="kv-title" data-lang="tr">Sorun</div>
+            <p data-lang="en">Addresses inflated discount labels across scattered online stores, where shoppers lack a practical way to distinguish real price drops from markup tricks.</p>
+            <p data-lang="tr">Çevrimiçi alışverişte yerel ve uluslararası mağazalardaki şişirilmiş indirim etiketlerini gerçek fiyat düşüşlerinden ayırmanın pratik bir yolu yok.</p>
           </div>
           <div class="kv">
-            <div class="kv-title">How I Built It</div>
-            <p>I designed a clean, mobile-first experience and guided Claude Code, Codex, and Gemini to build the web storefront and Telegram Mini App (<code>@Popustomat_bot</code>), connecting PostHog so every tweak follows real user clicks.</p>
+            <div class="kv-title" data-lang="en">How I Built It</div>
+            <div class="kv-title" data-lang="tr">Nasıl Kurdum</div>
+            <p data-lang="en">Built a mobile-first storefront and Telegram Mini App (<code>@Popustomat_bot</code>) by steering Claude Code, Codex, and Gemini, with PostHog analytics tracking every screen interaction.</p>
+            <p data-lang="tr">Mobil öncelikli vitrin ve Telegram Mini App (<code>@Popustomat_bot</code>) kuruldu; her ekran etkileşimini izlemek için PostHog analitik bağlandı.</p>
           </div>
           <div class="kv">
-            <div class="kv-title">Where It Stands</div>
-            <p>Live and actively being tested at <code>popustomat.com</code>, approved across multiple affiliate networks (including AliExpress, Dognet, CJ, and Admitad/Mitgo), with automated deal alerts running on Telegram, Viber, and WhatsApp.</p>
+            <div class="kv-title" data-lang="en">Where It Stands</div>
+            <div class="kv-title" data-lang="tr">Mevcut Durum</div>
+            <p data-lang="en">Live in early testing at <code>popustomat.com</code>; tracking 43 stores, 16,147 products, 495,429 price observations, and 469 SHA-256 evidence records, with 6 approved affiliate networks (AliExpress, Dognet, CJ, Admitad/Mitgo, Tradedoubler, ElevenLabs) and automated alerts on Telegram, Viber, and WhatsApp.</p>
+            <p data-lang="tr"><code>popustomat.com</code> canlı test aşamasında; şimdilik 43 mağaza, 16.147 ürün, 495.429 fiyat gözlemi ve 469 SHA-256 kanıt kaydı izleniyor. 6 affiliate ağı (AliExpress, Dognet, CJ, Admitad/Mitgo, Tradedoubler, ElevenLabs) onaylı; Telegram, Viber ve WhatsApp botları çalışıyor.</p>
           </div>
           <div class="links-bar">
-            <a class="btn-link" href="https://popustomat.com" target="_blank">Open popustomat.com ↗</a>
-            <a class="btn-link" href="https://t.me/Popustomat_bot" target="_blank">Open @Popustomat_bot ↗</a>
+            <a class="btn-link" href="https://popustomat.com" target="_blank" rel="noopener noreferrer" data-lang="en">Open popustomat.com ↗</a>
+            <a class="btn-link" href="https://popustomat.com" target="_blank" rel="noopener noreferrer" data-lang="tr">popustomat.com'u Aç ↗</a>
+            <a class="btn-link" href="https://t.me/Popustomat_bot" target="_blank" rel="noopener noreferrer" data-lang="en">Open @Popustomat_bot ↗</a>
+            <a class="btn-link" href="https://t.me/Popustomat_bot" target="_blank" rel="noopener noreferrer" data-lang="tr">@Popustomat_bot'u Aç ↗</a>
           </div>
         </div>
         <div class="phone-pair">
@@ -412,47 +519,69 @@
     <article class="card">
       <div class="card-head">
         <div>
-          <h2>2. Behind the Scenes: Cloud Automation &amp; Channel Bots</h2>
-          <div class="subline">The automated engine running behind Popustomat with strict cost limits</div>
+          <h2 data-lang="en">2. Behind the Scenes: Cloud Automation &amp; Channel Bots</h2>
+          <h2 data-lang="tr">2. Arka Plan: Bulut Otomasyonu ve Kanal Botları</h2>
+          <div class="subline" data-lang="en">The automated engine running behind Popustomat with strict cost limits</div>
+          <div class="subline" data-lang="tr">Popustomat'ın arkasında katı maliyet tavanlarıyla çalışan otomatik veri hattı</div>
         </div>
-        <span class="tag blue">Cloud Pipeline · Active Testing</span>
+        <span class="tag blue" data-lang="en">Cloud Pipeline · Active Testing</span>
+        <span class="tag blue" data-lang="tr">Bulut Hattı · Aktif Test</span>
       </div>
-      <p style="font-size: 13.5px; color: #334155;">
-        I try not to waste AI tokens on repetitive work. Scheduled scripts handle collecting and filtering store data, while AI translation only runs on new titles with hard monthly spending caps.
+      <p style="font-size: 13.5px; color: #334155;" data-lang="en">
+        Avoids spending AI tokens on repetitive work: scheduled scripts handle store scraping and filtering, while AI translation runs only on new product titles under strict spend caps.
+      </p>
+      <p style="font-size: 13.5px; color: #334155;" data-lang="tr">
+        Tekrarlayan işlerde token harcamamak için zamanlanmış betikler mağaza verilerini toplayıp eliyor; yalnız yeni ürün başlıkları harcama tavanlı yapay zekâ çevirisine giriyor.
       </p>
       <div class="flow">
         <div class="flow-step">
-          <div class="flow-num">01 · CHECK</div>
-          <div class="flow-title">Feasibility First</div>
-          <div class="flow-desc">Check store feeds early so I don't waste time building broken scrapers.</div>
+          <div class="flow-num" data-lang="en">01 · CHECK</div>
+          <div class="flow-num" data-lang="tr">01 · KONTROL</div>
+          <div class="flow-title" data-lang="en">Feasibility First</div>
+          <div class="flow-title" data-lang="tr">Önce Uygulanabilirlik</div>
+          <div class="flow-desc" data-lang="en">Check store feeds early so I don't waste effort building broken scrapers.</div>
+          <div class="flow-desc" data-lang="tr">Bozuk veri kazıyıcılara vakit harcamamak için mağaza akışları en başta kontrol edilir.</div>
         </div>
         <div class="flow-step">
-          <div class="flow-num">02 · COLLECT</div>
-          <div class="flow-title">Cloud Run Jobs</div>
-          <div class="flow-desc">Scheduled Google Cloud jobs pull and clean product offers automatically.</div>
+          <div class="flow-num" data-lang="en">02 · COLLECT</div>
+          <div class="flow-num" data-lang="tr">02 · TOPLAMA</div>
+          <div class="flow-title" data-lang="en">Cloud Run Jobs</div>
+          <div class="flow-title" data-lang="tr">Cloud Run İşleri</div>
+          <div class="flow-desc" data-lang="en">Scheduled Google Cloud jobs pull and normalize product offers automatically.</div>
+          <div class="flow-desc" data-lang="tr">Zamanlanmış Google Cloud işleri ürün tekliflerini otomatik çekip düzenler.</div>
         </div>
         <div class="flow-step">
-          <div class="flow-num">03 · STORE</div>
-          <div class="flow-title">BigQuery History</div>
-          <div class="flow-desc">Prices are logged over time to tell real drops apart from inflated discounts.</div>
+          <div class="flow-num" data-lang="en">03 · STORE</div>
+          <div class="flow-num" data-lang="tr">03 · SAKLAMA</div>
+          <div class="flow-title" data-lang="en">BigQuery History</div>
+          <div class="flow-title" data-lang="tr">BigQuery Geçmişi</div>
+          <div class="flow-desc" data-lang="en">Prices are logged continuously to tell real drops apart from inflated discounts.</div>
+          <div class="flow-desc" data-lang="tr">Gerçek düşüşleri şişirilmiş indirimlerden ayırmak için fiyat geçmişi kesintisiz kaydedilir.</div>
         </div>
         <div class="flow-step">
-          <div class="flow-num">04 · TRANSLATE</div>
+          <div class="flow-num" data-lang="en">04 · TRANSLATE</div>
+          <div class="flow-num" data-lang="tr">04 · ÇEVİRİ</div>
           <div class="flow-title">Vertex AI + NMT</div>
-          <div class="flow-desc">Cached multi-language translation with automatic fallback and spend caps.</div>
+          <div class="flow-desc" data-lang="en">Cached multi-language translation with automatic fallback and spend caps.</div>
+          <div class="flow-desc" data-lang="tr">Otomatik yedekleme ve harcama tavanıyla önbellekli çok dilli başlık çevirisi çalışır.</div>
         </div>
         <div class="flow-step">
-          <div class="flow-num">05 · PUBLISH</div>
-          <div class="flow-title">Channel Bots</div>
-          <div class="flow-desc">Approved affiliate deals post automatically with clean photos to Telegram, Viber &amp; WhatsApp.</div>
+          <div class="flow-num" data-lang="en">05 · PUBLISH</div>
+          <div class="flow-num" data-lang="tr">05 · YAYIN</div>
+          <div class="flow-title" data-lang="en">Channel Bots</div>
+          <div class="flow-title" data-lang="tr">Kanal Botları</div>
+          <div class="flow-desc" data-lang="en">Approved affiliate deals post automatically with clean photos to Telegram, Viber &amp; WhatsApp.</div>
+          <div class="flow-desc" data-lang="tr">Onaylı affiliate fırsatları temiz görsellerle Telegram, Viber ve WhatsApp'a otomatik gider.</div>
         </div>
       </div>
       <div class="stack-chips">
         <span class="chip">Google Cloud Run</span>
         <span class="chip">BigQuery</span>
         <span class="chip">Vertex AI</span>
-        <span class="chip">Scheduled Automation</span>
-        <span class="chip">Telegram / Viber / WhatsApp Bots</span>
+        <span class="chip" data-lang="en">Scheduled Automation</span>
+        <span class="chip" data-lang="tr">Zamanlanmış Otomasyon</span>
+        <span class="chip" data-lang="en">Telegram / Viber / WhatsApp Bots</span>
+        <span class="chip" data-lang="tr">Telegram / Viber / WhatsApp Botları</span>
       </div>
     </article>
 
@@ -460,24 +589,33 @@
     <article class="card">
       <div class="card-head">
         <div>
-          <h2>3. Sıhhiye: Consumer Health Tech App (iOS / Android / Web)</h2>
-          <div class="subline">Medication tracking &amp; reminder app in private TestFlight beta, preparing for the App Store</div>
+          <h2 data-lang="en">3. Sıhhiye: Consumer Health Tech App (iOS / Android / Web)</h2>
+          <h2 data-lang="tr">3. Sıhhiye: Tüketici Sağlığı Mobil Uygulaması (iOS / Android / Web)</h2>
+          <div class="subline" data-lang="en">Medication tracking &amp; reminder app in private TestFlight beta, preparing for the App Store</div>
+          <div class="subline" data-lang="tr">Kapalı TestFlight beta aşamasında ilaç takip ve hatırlatma uygulaması, App Store yayınına hazırlanıyor</div>
         </div>
-        <span class="tag">TestFlight Beta · App Store Prep</span>
+        <span class="tag" data-lang="en">TestFlight Beta · App Store Prep</span>
+        <span class="tag" data-lang="tr">TestFlight Beta · Mağaza Hazırlığı</span>
       </div>
       <div class="grid-2">
         <div class="kv-list">
           <div class="kv">
-            <div class="kv-title">The Problem</div>
-            <p>Most medication apps bury people under sign-up walls, cluttered menus, and unreliable reminders, which makes it way too easy to miss a dose.</p>
+            <div class="kv-title" data-lang="en">The Problem</div>
+            <div class="kv-title" data-lang="tr">Sorun</div>
+            <p data-lang="en">Most medication apps bury people under sign-up walls, cluttered menus, and unreliable reminders, making it easy to miss a dose.</p>
+            <p data-lang="tr">Çoğu ilaç takip uygulaması kullanıcıyı kayıt duvarları, karmaşık menüler ve aksayan bildirimlerle yoruyor; bu da doz atlamayı kolaylaştırıyor.</p>
           </div>
           <div class="kv">
-            <div class="kv-title">How I Designed It</div>
-            <p>Built around calm simplicity: no account required, offline-first local storage, big high-contrast labels, one-tap dose logging, reliable alerts, and fast QR transfer between phones.</p>
+            <div class="kv-title" data-lang="en">How I Designed It</div>
+            <div class="kv-title" data-lang="tr">Tasarım Yaklaşımı</div>
+            <p data-lang="en">Built around calm simplicity: offline-first local storage with no account wall, high-contrast labels, one-tap dose logging, reliable alerts, and quick QR transfer between phones.</p>
+            <p data-lang="tr">Sade ve yalın bir kullanım etrafında kurgulandı: hesap zorunluluğu olmadan çevrimdışı öncelikli yerel depolama, yüksek kontrastlı büyük etiketler, tek dokunuşla doz kaydı, güvenilir hatırlatıcılar ve telefonlar arası hızlı QR aktarımı.</p>
           </div>
           <div class="kv">
-            <div class="kv-title">Where It Stands</div>
-            <p>Built with Expo React Native using AI coding agents. Currently live in private TestFlight beta while finishing final checks for the Apple App Store.</p>
+            <div class="kv-title" data-lang="en">Where It Stands</div>
+            <div class="kv-title" data-lang="tr">Mevcut Durum</div>
+            <p data-lang="en">Built with Expo React Native by steering AI coding agents. Currently in private TestFlight beta while completing final Apple App Store checks.</p>
+            <p data-lang="tr">Expo React Native ile yapay zekâ kodlama ajanları yönlendirilerek geliştirildi; kapalı TestFlight betasında test ediliyor ve Apple App Store son kontrolleri tamamlanıyor.</p>
           </div>
         </div>
         <div class="phone-pair">
@@ -491,9 +629,11 @@
       </div>
       <div class="stack-chips">
         <span class="chip">Expo React Native</span>
-        <span class="chip">Offline-First UX</span>
+        <span class="chip" data-lang="en">Offline-First UX</span>
+        <span class="chip" data-lang="tr">Çevrimdışı Öncelikli UX</span>
         <span class="chip">TestFlight Beta</span>
-        <span class="chip">App Store Prep</span>
+        <span class="chip" data-lang="en">App Store Prep</span>
+        <span class="chip" data-lang="tr">App Store Hazırlığı</span>
       </div>
     </article>
 
@@ -501,29 +641,69 @@
     <article class="card">
       <div class="card-head">
         <div>
-          <h2>Product Decisions and What I Cut Early</h2>
-          <div class="subline">Judgment calls made while building and testing, including knowing what not to build</div>
+          <h2 data-lang="en">Product Decisions and What I Cut Early</h2>
+          <h2 data-lang="tr">Ürün Kararları ve Erken Kesilenler</h2>
+          <div class="subline" data-lang="en">Judgment calls made while building and testing, including knowing what not to build</div>
+          <div class="subline" data-lang="tr">Geliştirme ve test sırasında verilen ürün kararları ve bilinçli olarak ertelenen işler</div>
         </div>
       </div>
       <div class="cols-3">
         <div class="mini-card">
-          <h3>1. Met Users Inside Telegram</h3>
-          <p>Built a Telegram Mini App and channel bots for Popustomat instead of spending weeks trying to convince early visitors to download a standalone app.</p>
+          <h3 data-lang="en">1. Met Users Inside Telegram</h3>
+          <h3 data-lang="tr">1. Kullanıcıyla Telegram'da Buluşmak</h3>
+          <p data-lang="en">Built a Telegram Mini App and channel bots for Popustomat instead of pushing early visitors to download a standalone app.</p>
+          <p data-lang="tr">İlk kullanıcıları ayrı uygulama indirmeye zorlamamak için Popustomat, Telegram Mini App ve kanal botlarıyla sunuldu.</p>
         </div>
         <div class="mini-card">
-          <h3>2. Removed Sign-Up Walls</h3>
-          <p>Cut accounts and logins out of Sıhhiye in favor of offline-first storage and QR sharing, so logging a dose takes a single tap.</p>
+          <h3 data-lang="en">2. Kept Sıhhiye Account-Free</h3>
+          <h3 data-lang="tr">2. Sıhhiye'de Kayıt Duvarını Kaldırmak</h3>
+          <p data-lang="en">Removed sign-up walls in Sıhhiye in favor of offline-first local storage and QR transfer so logging a dose takes one tap.</p>
+          <p data-lang="tr">İlaç kullanımında doz kaydını tek dokunuşa indirmek için Sıhhiye'de hesap ve giriş duvarı kaldırıldı; yerel depolama ve QR aktarım seçildi.</p>
         </div>
         <div class="mini-card">
-          <h3>3. Held Back Extra Scope</h3>
-          <p>Paused building a browser extension and expanding into extra regions until the core conversion loop proves itself first.</p>
+          <h3 data-lang="en">3. Held Back Extra Scope</h3>
+          <h3 data-lang="tr">3. Ek Kapsamı Bekletmek</h3>
+          <p data-lang="en">Held back a browser extension and extra regions until the core conversion loop proves itself.</p>
+          <p data-lang="tr">Çekirdek dönüşüm döngüsü kendini kanıtlayana dek tarayıcı eklentisi ve yeni bölge açılımları bekletildi.</p>
         </div>
       </div>
     </article>
 
     <footer>
-      Umut Çakıcı · Belgrade, Serbia · umutcakicix@outlook.com · linkedin.com/in/umutxcakici · github.com/umutcakici
+      <span data-lang="en">Umut Çakıcı · Belgrade, Serbia · umutcakicix@outlook.com · linkedin.com/in/umutxcakici · github.com/umutcakici</span>
+      <span data-lang="tr">Umut Çakıcı · Belgrad, Sırbistan · umutcakicix@outlook.com · linkedin.com/in/umutxcakici · github.com/umutcakici</span>
+      <span data-lang="en"><a href="https://bilge.gov.tr/license" target="_blank" rel="noopener noreferrer">Built with Bilge — bilge.gov.tr/license</a></span>
+      <span data-lang="tr"><a href="https://bilge.gov.tr/license" target="_blank" rel="noopener noreferrer">Bilge ile geliştirilmiştir — bilge.gov.tr/license</a></span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll("[data-set-lang]");
+      var titles = {
+        en: "Umut Çakıcı — Projects and Automations",
+        tr: "Umut Çakıcı — Ürün ve Otomasyon Portföyü"
+      };
+      function applyLang(lang, persist) {
+        var next = lang === "tr" ? "tr" : "en";
+        document.documentElement.setAttribute("data-lang", next);
+        document.documentElement.lang = next;
+        document.title = titles[next];
+        for (var i = 0; i < btns.length; i++) {
+          var isMatch = btns[i].getAttribute("data-set-lang") === next;
+          btns[i].setAttribute("aria-pressed", isMatch ? "true" : "false");
+        }
+        if (persist) {
+          try { localStorage.setItem("umut_portfolio_lang", next); } catch (e) {}
+        }
+      }
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          applyLang(this.getAttribute("data-set-lang"), true);
+        });
+      }
+      applyLang(document.documentElement.getAttribute("data-lang") || "en", false);
+    })();
+  </script>
 </body>
 </html>
