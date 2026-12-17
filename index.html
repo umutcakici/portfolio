@@ -589,51 +589,63 @@
     <article class="card">
       <div class="card-head">
         <div>
-          <h2 data-lang="en">3. Sıhhiye: Consumer Health Tech App (iOS / Android / Web)</h2>
-          <h2 data-lang="tr">3. Sıhhiye: Tüketici Sağlığı Mobil Uygulaması (iOS / Android / Web)</h2>
-          <div class="subline" data-lang="en">Medication tracking &amp; reminder app in private TestFlight beta, preparing for the App Store</div>
-          <div class="subline" data-lang="tr">Kapalı TestFlight beta aşamasında ilaç takip ve hatırlatma uygulaması, App Store yayınına hazırlanıyor</div>
+          <h2 data-lang="en">3. Sıhhiye &amp; Sıhhiye Open Core (iOS / Android · Sovereign On-Device Health)</h2>
+          <h2 data-lang="tr">3. Sıhhiye ve Sıhhiye Open Core (iOS / Android · Egemen Çevrimdışı Sağlık)</h2>
+          <div class="subline" data-lang="en">Offline-first medication safety &amp; plain-language leaflet infrastructure for adults aged 50–70+</div>
+          <div class="subline" data-lang="tr">50–70 yaş arası kullanıcılar için çevrimdışı, sıfır-bulut ilaç güvenliği ve sade prospektüs altyapısı</div>
         </div>
-        <span class="tag" data-lang="en">TestFlight Beta · App Store Prep</span>
-        <span class="tag" data-lang="tr">TestFlight Beta · Mağaza Hazırlığı</span>
+        <span class="tag" data-lang="en">TestFlight v1.2.2 · Open Core Live</span>
+        <span class="tag" data-lang="tr">TestFlight v1.2.2 · Open Core Yayında</span>
       </div>
       <div class="grid-2">
         <div class="kv-list">
           <div class="kv">
             <div class="kv-title" data-lang="en">The Problem</div>
             <div class="kv-title" data-lang="tr">Sorun</div>
-            <p data-lang="en">Most medication apps bury people under sign-up walls, cluttered menus, and unreliable reminders, making it easy to miss a dose.</p>
-            <p data-lang="tr">Çoğu ilaç takip uygulaması kullanıcıyı kayıt duvarları, karmaşık menüler ve aksayan bildirimlerle yoruyor; bu da doz atlamayı kolaylaştırıyor.</p>
+            <p data-lang="en">Adults aged 50–70 use smartphones daily without knowing AI or cloud tools, yet commercial pill apps force sign-up walls, harvest health histories, and lock basic safety behind subscriptions while drug leaflets stay unreadable.</p>
+            <p data-lang="tr">50–70 yaş arası milyonlarca insan yapay zekâ veya bulut bilmeden akıllı telefon kullanıyor; ancak ticari ilaç uygulamaları hesap dayatıyor, sağlık geçmişini buluta topluyor ve temel güvenliği abonelik arkasına kilitliyor.</p>
           </div>
           <div class="kv">
-            <div class="kv-title" data-lang="en">How I Designed It</div>
-            <div class="kv-title" data-lang="tr">Tasarım Yaklaşımı</div>
-            <p data-lang="en">Built around calm simplicity: offline-first local storage with no account wall, high-contrast labels, one-tap dose logging, reliable alerts, and quick QR transfer between phones.</p>
-            <p data-lang="tr">Sade ve yalın bir kullanım etrafında kurgulandı: hesap zorunluluğu olmadan çevrimdışı öncelikli yerel depolama, yüksek kontrastlı büyük etiketler, tek dokunuşla doz kaydı, güvenilir hatırlatıcılar ve telefonlar arası hızlı QR aktarımı.</p>
+            <div class="kv-title" data-lang="en">Permanent Theme &amp; Offline Architecture</div>
+            <div class="kv-title" data-lang="tr">Kalıcı Tema ve Çevrimdışı Mimari</div>
+            <p data-lang="en">Designed in a <strong>Warm Matte-Ceramic 3D</strong> visual language (warm paper <code>#FAF6EE</code>, tactile porcelain pill icons) paired with a one-tap <strong>WCAG AAA High-Contrast</strong> mode (<code>&ge;7.02:1</code>). Zero cloud, zero accounts, QR family handoff, GS1 barcode scan, double-dose &amp; expiry checks, GPS-private on-device nearest duty pharmacy, and offline human-voice alerts for underserved languages (Kurdish Kurmancî, Turkish).</p>
+            <p data-lang="tr"><strong>Sıcak Mat-Seramik 3B</strong> tasarım dili (sıcak kâğıt <code>#FAF6EE</code>, mat porselen dokulu ilaç ikonları) ve tek dokunuşla açılan <strong>WCAG AAA Yüksek Kontrast</strong> (<code>&ge;7,02:1</code>) moduyla tasarlandı. Sıfır bulut, sıfır hesap, QR aile aktarımı, GS1 karekod, çift doz ve SKT koruması, GPS-gizli cihaz-içi nöbetçi eczane ve çevrimdışı insan sesli uyarılar (Kürtçe Kurmancî, Türkçe).</p>
           </div>
           <div class="kv">
-            <div class="kv-title" data-lang="en">Where It Stands</div>
-            <div class="kv-title" data-lang="tr">Mevcut Durum</div>
-            <p data-lang="en">Built with Expo React Native by steering AI coding agents. Currently in private TestFlight beta while completing final Apple App Store checks.</p>
-            <p data-lang="tr">Expo React Native ile yapay zekâ kodlama ajanları yönlendirilerek geliştirildi; kapalı TestFlight betasında test ediliyor ve Apple App Store son kontrolleri tamamlanıyor.</p>
+            <div class="kv-title" data-lang="en">Verified Evidence &amp; Open Core</div>
+            <div class="kv-title" data-lang="tr">Doğrulanmış Kanıt ve Açık Çekirdek</div>
+            <p data-lang="en">Private TestFlight beta (v1.2.2) with <strong>414/414 tests passing</strong>, <strong>23,137 official drugs</strong> &amp; <strong>10,525 leaflets</strong> indexed offline. Local <strong>TÜBİTAK BİLGE 1B</strong> pilot: <strong>100% OCR verification</strong> (15/15 valid, 5/5 invalid rejected, <strong>0 false positives</strong>) with quote-anchored safety badges. <a href="https://github.com/umutcakici/sihhiye-open-core" target="_blank" rel="noopener noreferrer"><strong>Explore Sıhhiye Open Core on GitHub &rarr;</strong></a></p>
+            <p data-lang="tr">Kapalı TestFlight betasında (v1.2.2): <strong>414/414 test yeşil</strong>, <strong>23.137 resmî ilaç</strong> ve <strong>10.525 prospektüs</strong> çevrimdışı indekslenmiş. Yerel <strong>TÜBİTAK BİLGE 1B</strong> pilotu: <strong>%100 OCR doğrulama</strong> (15/15 doğru, 5/5 ret, <strong>0 yanlış pozitif</strong>) ve birebir alıntılı güvenlik rozetleri. <a href="https://github.com/umutcakici/sihhiye-open-core/blob/main/README.tr.md" target="_blank" rel="noopener noreferrer"><strong>GitHub'da Sıhhiye Open Core'u incele &rarr;</strong></a></p>
           </div>
         </div>
-        <div class="phone-pair">
-          <div class="shot-wrap light">
-            <img src="assets/sihhiye_home.jpg" alt="Sıhhiye daily medication tracker screen">
+        <div>
+          <div class="phone-pair">
+            <div class="shot-wrap light">
+              <img src="assets/sihhiye_v2_ceramic.jpg" alt="Sıhhiye v2 Warm Matte-Ceramic 3D Today screen">
+            </div>
+            <div class="shot-wrap light">
+              <img src="assets/sihhiye_v1_2_today.png" alt="Sıhhiye v1.2.2 WCAG AAA High-Contrast Today screen">
+            </div>
           </div>
-          <div class="shot-wrap light">
-            <img src="assets/sihhiye_reminders.jpg" alt="Sıhhiye medication reminder setup screen">
+          <div class="phone-pair" style="margin-top: 10px;">
+            <div class="shot-wrap light">
+              <img src="assets/sihhiye_v1_2_scan.png" alt="Sıhhiye human-in-the-loop medicine box confirmation screen">
+            </div>
+            <div class="shot-wrap light">
+              <img src="assets/sihhiye_v1_2_leaflet.png" alt="Sıhhiye large-text official leaflet screen">
+            </div>
           </div>
         </div>
       </div>
       <div class="stack-chips">
         <span class="chip">Expo React Native</span>
-        <span class="chip" data-lang="en">Offline-First UX</span>
-        <span class="chip" data-lang="tr">Çevrimdışı Öncelikli UX</span>
-        <span class="chip">TestFlight Beta</span>
-        <span class="chip" data-lang="en">App Store Prep</span>
-        <span class="chip" data-lang="tr">App Store Hazırlığı</span>
+        <span class="chip" data-lang="en">Warm Matte-Ceramic 3D + WCAG AAA</span>
+        <span class="chip" data-lang="tr">Sıcak Mat-Seramik 3B + WCAG AAA</span>
+        <span class="chip" data-lang="en">Sovereign On-Device AI (BİLGE 1B)</span>
+        <span class="chip" data-lang="tr">Yerel Egemen AI (BİLGE 1B)</span>
+        <span class="chip" data-lang="en">Zero-Cloud · 414/414 Tests</span>
+        <span class="chip" data-lang="tr">Sıfır Bulut · 414/414 Test</span>
+        <span class="chip"><a href="https://github.com/umutcakici/sihhiye-open-core" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">GitHub: sihhiye-open-core</a></span>
       </div>
     </article>
 
