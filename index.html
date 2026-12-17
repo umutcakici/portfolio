@@ -1,721 +1,180 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script>
-(function () {
-  var lang = "";
-  try {
-    var q = new URLSearchParams(window.location.search).get("lang");
-    if (q === "tr" || q === "en") {
-      lang = q;
-      localStorage.setItem("umut_portfolio_lang", lang);
-    } else {
-      var saved = localStorage.getItem("umut_portfolio_lang");
-      if (saved === "tr" || saved === "en") {
-        lang = saved;
-      }
-    }
-  } catch (e) {}
-  if (!lang) {
-    var nav = (navigator.language || "").toLowerCase();
-    lang = nav.indexOf("tr") === 0 ? "tr" : "en";
-  }
-  document.documentElement.setAttribute("data-lang", lang);
-  document.documentElement.lang = lang;
-})();
-</script>
-<title>Umut Çakıcı — Projects and Automations</title>
+<meta name="referrer" content="no-referrer">
+<title>Umut Çakıcı · Product development &amp; automation</title>
+<meta name="description" content="Umut Çakıcı’s product portfolio. See how Popustomat tracks prices and how Sıhhiye helps families check medicine packs.">
+<script>document.documentElement.lang=new URLSearchParams(location.search).get('lang')==='tr'?'tr':'en'</script>
 <style>
-  @page {
-    size: A4;
-    margin: 11mm 12mm;
-  }
-  :root {
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --ink: #0f172a;
-    --muted: #475569;
-    --line: #e2e8f0;
-    --accent: #1d4ed8;
-    --accent-soft: #eff6ff;
-    --emerald: #047857;
-    --emerald-soft: #ecfdf5;
-  }
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.52;
-    font-size: 14.5px;
-    -webkit-font-smoothing: antialiased;
-  }
-  html[data-lang="en"] [data-lang="tr"],
-  html[data-lang="tr"] [data-lang="en"] {
-    display: none !important;
-  }
-  .wrap {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 28px 18px 40px;
-  }
-  .hero {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 18px;
-  }
-  .hero-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-  .kicker {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-  .lang-sw {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    padding: 3px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: #f1f5f9;
-  }
-  .lang-sw button {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 11px;
-    min-height: 30px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .lang-sw button[aria-pressed="true"] {
-    background: var(--ink);
-    color: #ffffff;
-  }
-  .lang-sw button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  h1 {
-    font-size: 28px;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .hero-sub {
-    color: var(--muted);
-    font-size: 15px;
-    max-width: 780px;
-    margin-bottom: 16px;
-  }
-  .pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink);
-    background: #f1f5f9;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 12px;
-    text-decoration: none;
-  }
-  .pill:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .stats-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-  .stat-val {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.2;
-  }
-  .stat-lbl {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 3px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px;
-    margin-bottom: 18px;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-  .tag {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--emerald-soft);
-    color: var(--emerald);
-    white-space: nowrap;
-  }
-  .tag.blue {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  h2 {
-    font-size: 19px;
-    line-height: 1.25;
-    color: var(--ink);
-  }
-  .subline {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 18px;
-    align-items: start;
-  }
-  .shot-wrap {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    background: #ffffff;
-  }
-  .shot-wrap.light {
-    background: #f1f5f9;
-  }
-  .shot-wrap img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .phone-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .phone-pair .shot-wrap {
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-  }
-  .kv-list {
-    display: grid;
-    gap: 10px;
-  }
-  .kv {
-    border-left: 3px solid var(--accent);
-    padding-left: 11px;
-  }
-  .kv-title {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-    margin-bottom: 2px;
-  }
-  .kv p {
-    font-size: 13.5px;
-    color: #1e293b;
-  }
-  .stack-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
-  }
-  .chip {
-    font-size: 11.5px;
-    font-weight: 600;
-    background: #f1f5f9;
-    color: #334155;
-    padding: 3px 8px;
-    border-radius: 6px;
-  }
-  .links-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .btn-link {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-    border: 1px solid #bfdbfe;
-    background: var(--accent-soft);
-    padding: 5px 10px;
-    border-radius: 8px;
-  }
-  .flow {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-    margin: 14px 0;
-    align-items: stretch;
-  }
-  .flow-step {
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 11px 10px;
-  }
-  .flow-num {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 3px;
-  }
-  .flow-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
-  .flow-desc {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.38;
-  }
-  .cols-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 12px;
-  }
-  .mini-card {
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px;
-  }
-  .mini-card h3 {
-    font-size: 14px;
-    margin-bottom: 5px;
-    color: var(--ink);
-  }
-  .mini-card p {
-    font-size: 12.8px;
-    color: #334155;
-    line-height: 1.44;
-  }
-  footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: center;
-  }
-  footer a {
-    color: var(--muted);
-    text-underline-offset: 2px;
-  }
-  @media (max-width: 600px) {
-    .stats-row { grid-template-columns: repeat(2, 1fr); }
-    .grid-2 { grid-template-columns: 1fr; }
-    .flow { grid-template-columns: 1fr; }
-    .cols-3 { grid-template-columns: 1fr; }
-    h1 { font-size: 23px; }
-  }
-  @media print {
-    .lang-sw { display: none !important; }
-    body { background: #ffffff; font-size: 11px; line-height: 1.34; }
-    .wrap { max-width: 100%; padding: 0; }
-    .card, .hero, .stat { box-shadow: none; }
-    .hero { padding: 12px 14px; margin-bottom: 8px; }
-    h1 { font-size: 20px; margin-bottom: 4px; }
-    .hero-sub { font-size: 11.5px; margin-bottom: 8px; }
-    .stats-row { grid-template-columns: repeat(4, 1fr); margin-bottom: 8px; gap: 6px; }
-    .stat { padding: 8px 10px; }
-    .stat-val { font-size: 13.5px; }
-    .stat-lbl { font-size: 10.5px; }
-    .card { padding: 12px 14px; margin-bottom: 9px; }
-    .card-head { margin-bottom: 7px; }
-    h2 { font-size: 14.5px; }
-    .grid-2 { grid-template-columns: 1.15fr 1fr; gap: 12px; }
-    .kv p { font-size: 11px; }
-    .phone-pair img { max-height: 205px; width: auto; margin: 0 auto; }
-    .flow { grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
-    .flow-step { padding: 7px; }
-    .cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .mini-card { padding: 10px; }
-    .mini-card h3 { font-size: 12px; }
-    .mini-card p { font-size: 11px; }
-  }
-</style>
-</head>
-<body>
-  <div class="wrap">
-    <section class="hero">
-      <div class="hero-top">
-        <div class="kicker">
-          <span data-lang="en">Umut Çakıcı · Product &amp; Automation Portfolio</span>
-          <span data-lang="tr">Umut Çakıcı · Ürün ve Otomasyon Portföyü</span>
-        </div>
-        <div class="lang-sw" role="group" aria-label="Language / Dil">
-          <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
-          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        </div>
-      </div>
-
-      <h1 data-lang="en">Projects and Automations I Built</h1>
-      <h1 data-lang="tr">Kurduğum Ürünler ve Otomasyonlar</h1>
-
-      <p class="hero-sub" data-lang="en">
-        Solo founder building digital products from idea to live release without hand-writing code. I frame the problem, steer AI coding agents (Claude Code, Codex, Gemini) to build and fix, test every screen myself, and ship.
-      </p>
-      <p class="hero-sub" data-lang="tr">
-        Dijital ürünleri fikirden canlıya tek başıma kuruyorum. Elle kod yazmak yerine sorunu çerçeveliyor, Claude Code, Codex ve Gemini ajanlarını yönlendirerek ürünleri inşa ettiriyor, her ekranı kendim test edip yayına alıyorum.
-      </p>
-
-      <div class="pills">
-        <span class="pill" data-lang="en">Belgrade, Serbia · Open to Remote</span>
-        <span class="pill" data-lang="tr">Belgrad, Sırbistan · Uzaktan Çalışmaya Açık</span>
-        <a class="pill" href="https://popustomat.com" target="_blank" rel="noopener noreferrer">popustomat.com</a>
-        <a class="pill" href="https://github.com/umutcakici" target="_blank" rel="noopener noreferrer">github.com/umutcakici</a>
-        <a class="pill" href="https://www.linkedin.com/in/umutxcakici" target="_blank" rel="noopener noreferrer">linkedin.com/in/umutxcakici</a>
-        <a class="pill" href="mailto:umutcakicix@outlook.com">umutcakicix@outlook.com</a>
-      </div>
-    </section>
-
-    <section class="stats-row">
-      <div class="stat">
-        <div class="stat-val">popustomat.com</div>
-        <div class="stat-lbl" data-lang="en">Live web app &amp; Telegram Mini App in early testing</div>
-        <div class="stat-lbl" data-lang="tr">Erken testte canlı web uygulaması ve Telegram Mini App</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val" data-lang="en">Cloud Automation</div>
-        <div class="stat-val" data-lang="tr">Bulut Otomasyonu</div>
-        <div class="stat-lbl" data-lang="en">Price tracking, translation &amp; channel bots</div>
-        <div class="stat-lbl" data-lang="tr">Fiyat takibi, çeviri ve kanal botları</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">Sıhhiye</div>
-        <div class="stat-lbl" data-lang="en">Health tech mobile app in private TestFlight beta</div>
-        <div class="stat-lbl" data-lang="tr">Kapalı TestFlight beta aşamasında sağlık uygulaması</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val" data-lang="en">Solo · AI-Native</div>
-        <div class="stat-val" data-lang="tr">Tek Kurucu · Yapay Zekâ</div>
-        <div class="stat-lbl" data-lang="en">From idea to live products by steering AI agents</div>
-        <div class="stat-lbl" data-lang="tr">Fikirden canlıya ajan yönlendirmesiyle kurulan ürünler</div>
-      </div>
-    </section>
-
-    <!-- PROJECT 1 -->
-    <article class="card">
-      <div class="card-head">
-        <div>
-          <h2 data-lang="en">1. Popustomat: Regional Deal Platform &amp; Telegram Mini App</h2>
-          <h2 data-lang="tr">1. Popustomat: Bölgesel Fırsat Platformu ve Telegram Mini App</h2>
-          <div class="subline" data-lang="en">Live mobile web app and Telegram Mini App in active early testing</div>
-          <div class="subline" data-lang="tr">Aktif erken testte canlı mobil web uygulaması ve Telegram Mini App</div>
-        </div>
-        <span class="tag" data-lang="en">Live · Early Testing</span>
-        <span class="tag" data-lang="tr">Canlı · Erken Test</span>
-      </div>
-      <div class="grid-2">
-        <div class="kv-list">
-          <div class="kv">
-            <div class="kv-title" data-lang="en">The Problem</div>
-            <div class="kv-title" data-lang="tr">Sorun</div>
-            <p data-lang="en">Addresses inflated discount labels across scattered online stores, where shoppers lack a practical way to distinguish real price drops from markup tricks.</p>
-            <p data-lang="tr">Çevrimiçi alışverişte yerel ve uluslararası mağazalardaki şişirilmiş indirim etiketlerini gerçek fiyat düşüşlerinden ayırmanın pratik bir yolu yok.</p>
-          </div>
-          <div class="kv">
-            <div class="kv-title" data-lang="en">How I Built It</div>
-            <div class="kv-title" data-lang="tr">Nasıl Kurdum</div>
-            <p data-lang="en">Built a mobile-first storefront and Telegram Mini App (<code>@Popustomat_bot</code>) by steering Claude Code, Codex, and Gemini, with PostHog analytics tracking every screen interaction.</p>
-            <p data-lang="tr">Mobil öncelikli vitrin ve Telegram Mini App (<code>@Popustomat_bot</code>) kuruldu; her ekran etkileşimini izlemek için PostHog analitik bağlandı.</p>
-          </div>
-          <div class="kv">
-            <div class="kv-title" data-lang="en">Where It Stands</div>
-            <div class="kv-title" data-lang="tr">Mevcut Durum</div>
-            <p data-lang="en">Live in early testing at <code>popustomat.com</code>; tracking 43 stores, 16,147 products, 495,429 price observations, and 469 SHA-256 evidence records, with 6 approved affiliate networks (AliExpress, Dognet, CJ, Admitad/Mitgo, Tradedoubler, ElevenLabs) and automated alerts on Telegram, Viber, and WhatsApp.</p>
-            <p data-lang="tr"><code>popustomat.com</code> canlı test aşamasında; şimdilik 43 mağaza, 16.147 ürün, 495.429 fiyat gözlemi ve 469 SHA-256 kanıt kaydı izleniyor. 6 affiliate ağı (AliExpress, Dognet, CJ, Admitad/Mitgo, Tradedoubler, ElevenLabs) onaylı; Telegram, Viber ve WhatsApp botları çalışıyor.</p>
-          </div>
-          <div class="links-bar">
-            <a class="btn-link" href="https://popustomat.com" target="_blank" rel="noopener noreferrer" data-lang="en">Open popustomat.com ↗</a>
-            <a class="btn-link" href="https://popustomat.com" target="_blank" rel="noopener noreferrer" data-lang="tr">popustomat.com'u Aç ↗</a>
-            <a class="btn-link" href="https://t.me/Popustomat_bot" target="_blank" rel="noopener noreferrer" data-lang="en">Open @Popustomat_bot ↗</a>
-            <a class="btn-link" href="https://t.me/Popustomat_bot" target="_blank" rel="noopener noreferrer" data-lang="tr">@Popustomat_bot'u Aç ↗</a>
-          </div>
-        </div>
-        <div class="phone-pair">
-          <div class="shot-wrap">
-            <img src="assets/popustomat_ios_1.jpg" alt="Popustomat mobile iOS deal of the day and price history chart">
-          </div>
-          <div class="shot-wrap">
-            <img src="assets/popustomat_ios_2.jpg" alt="Popustomat mobile iOS active deals feed">
-          </div>
-        </div>
-      </div>
-      <div class="stack-chips">
-        <span class="chip">Claude Code</span>
-        <span class="chip">OpenAI Codex (GPT-6.3)</span>
-        <span class="chip">Gemini (Antigravity)</span>
-        <span class="chip">Telegram Mini App</span>
-        <span class="chip">PostHog Analytics</span>
-        <span class="chip">GitHub Pages</span>
-      </div>
-    </article>
-
-    <!-- PROJECT 2 -->
-    <article class="card">
-      <div class="card-head">
-        <div>
-          <h2 data-lang="en">2. Behind the Scenes: Cloud Automation &amp; Channel Bots</h2>
-          <h2 data-lang="tr">2. Arka Plan: Bulut Otomasyonu ve Kanal Botları</h2>
-          <div class="subline" data-lang="en">The automated engine running behind Popustomat with strict cost limits</div>
-          <div class="subline" data-lang="tr">Popustomat'ın arkasında katı maliyet tavanlarıyla çalışan otomatik veri hattı</div>
-        </div>
-        <span class="tag blue" data-lang="en">Cloud Pipeline · Active Testing</span>
-        <span class="tag blue" data-lang="tr">Bulut Hattı · Aktif Test</span>
-      </div>
-      <p style="font-size: 13.5px; color: #334155;" data-lang="en">
-        Avoids spending AI tokens on repetitive work: scheduled scripts handle store scraping and filtering, while AI translation runs only on new product titles under strict spend caps.
-      </p>
-      <p style="font-size: 13.5px; color: #334155;" data-lang="tr">
-        Tekrarlayan işlerde token harcamamak için zamanlanmış betikler mağaza verilerini toplayıp eliyor; yalnız yeni ürün başlıkları harcama tavanlı yapay zekâ çevirisine giriyor.
-      </p>
-      <div class="flow">
-        <div class="flow-step">
-          <div class="flow-num" data-lang="en">01 · CHECK</div>
-          <div class="flow-num" data-lang="tr">01 · KONTROL</div>
-          <div class="flow-title" data-lang="en">Feasibility First</div>
-          <div class="flow-title" data-lang="tr">Önce Uygulanabilirlik</div>
-          <div class="flow-desc" data-lang="en">Check store feeds early so I don't waste effort building broken scrapers.</div>
-          <div class="flow-desc" data-lang="tr">Bozuk veri kazıyıcılara vakit harcamamak için mağaza akışları en başta kontrol edilir.</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" data-lang="en">02 · COLLECT</div>
-          <div class="flow-num" data-lang="tr">02 · TOPLAMA</div>
-          <div class="flow-title" data-lang="en">Cloud Run Jobs</div>
-          <div class="flow-title" data-lang="tr">Cloud Run İşleri</div>
-          <div class="flow-desc" data-lang="en">Scheduled Google Cloud jobs pull and normalize product offers automatically.</div>
-          <div class="flow-desc" data-lang="tr">Zamanlanmış Google Cloud işleri ürün tekliflerini otomatik çekip düzenler.</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" data-lang="en">03 · STORE</div>
-          <div class="flow-num" data-lang="tr">03 · SAKLAMA</div>
-          <div class="flow-title" data-lang="en">BigQuery History</div>
-          <div class="flow-title" data-lang="tr">BigQuery Geçmişi</div>
-          <div class="flow-desc" data-lang="en">Prices are logged continuously to tell real drops apart from inflated discounts.</div>
-          <div class="flow-desc" data-lang="tr">Gerçek düşüşleri şişirilmiş indirimlerden ayırmak için fiyat geçmişi kesintisiz kaydedilir.</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" data-lang="en">04 · TRANSLATE</div>
-          <div class="flow-num" data-lang="tr">04 · ÇEVİRİ</div>
-          <div class="flow-title">Vertex AI + NMT</div>
-          <div class="flow-desc" data-lang="en">Cached multi-language translation with automatic fallback and spend caps.</div>
-          <div class="flow-desc" data-lang="tr">Otomatik yedekleme ve harcama tavanıyla önbellekli çok dilli başlık çevirisi çalışır.</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num" data-lang="en">05 · PUBLISH</div>
-          <div class="flow-num" data-lang="tr">05 · YAYIN</div>
-          <div class="flow-title" data-lang="en">Channel Bots</div>
-          <div class="flow-title" data-lang="tr">Kanal Botları</div>
-          <div class="flow-desc" data-lang="en">Approved affiliate deals post automatically with clean photos to Telegram, Viber &amp; WhatsApp.</div>
-          <div class="flow-desc" data-lang="tr">Onaylı affiliate fırsatları temiz görsellerle Telegram, Viber ve WhatsApp'a otomatik gider.</div>
-        </div>
-      </div>
-      <div class="stack-chips">
-        <span class="chip">Google Cloud Run</span>
-        <span class="chip">BigQuery</span>
-        <span class="chip">Vertex AI</span>
-        <span class="chip" data-lang="en">Scheduled Automation</span>
-        <span class="chip" data-lang="tr">Zamanlanmış Otomasyon</span>
-        <span class="chip" data-lang="en">Telegram / Viber / WhatsApp Bots</span>
-        <span class="chip" data-lang="tr">Telegram / Viber / WhatsApp Botları</span>
-      </div>
-    </article>
-
-    <!-- PROJECT 3 -->
-    <article class="card">
-      <div class="card-head">
-        <div>
-          <h2 data-lang="en">3. Sıhhiye &amp; Sıhhiye Open Core (iOS / Android · Sovereign On-Device Health)</h2>
-          <h2 data-lang="tr">3. Sıhhiye ve Sıhhiye Open Core (iOS / Android · Egemen Çevrimdışı Sağlık)</h2>
-          <div class="subline" data-lang="en">Offline-first medication safety &amp; plain-language leaflet infrastructure for adults aged 50–70+</div>
-          <div class="subline" data-lang="tr">50–70 yaş arası kullanıcılar için çevrimdışı, sıfır-bulut ilaç güvenliği ve sade prospektüs altyapısı</div>
-        </div>
-        <span class="tag" data-lang="en">TestFlight v1.2.2 · Open Core Live</span>
-        <span class="tag" data-lang="tr">TestFlight v1.2.2 · Open Core Yayında</span>
-      </div>
-      <div class="grid-2">
-        <div class="kv-list">
-          <div class="kv">
-            <div class="kv-title" data-lang="en">The Problem</div>
-            <div class="kv-title" data-lang="tr">Sorun</div>
-            <p data-lang="en">Adults aged 50–70 use smartphones daily without knowing AI or cloud tools, yet commercial pill apps force sign-up walls, harvest health histories, and lock basic safety behind subscriptions while drug leaflets stay unreadable.</p>
-            <p data-lang="tr">50–70 yaş arası milyonlarca insan yapay zekâ veya bulut bilmeden akıllı telefon kullanıyor; ancak ticari ilaç uygulamaları hesap dayatıyor, sağlık geçmişini buluta topluyor ve temel güvenliği abonelik arkasına kilitliyor.</p>
-          </div>
-          <div class="kv">
-            <div class="kv-title" data-lang="en">Permanent Theme &amp; Offline Architecture</div>
-            <div class="kv-title" data-lang="tr">Kalıcı Tema ve Çevrimdışı Mimari</div>
-            <p data-lang="en">Designed in a <strong>Warm Matte-Ceramic 3D</strong> visual language (5 surface themes, warm paper <code>#FAF6EE</code>, tactile porcelain pill icons, animated ceramic nurse onboarding) paired with a one-tap <strong>WCAG AAA High-Contrast</strong> mode (<code>&ge;7.02:1</code>). Zero cloud for personal health data, zero accounts, <strong>QR + NFC serverless family handoff</strong>, live camera medicine-box recognition (zero pill-shape guessing), vocabulary-biased voice drug lookup, zero-byte offline spoken readout, interaction &amp; allergy screens, GPS-private duty pharmacy, and live <strong>TR / EN / Kurdish (Kurmancî)</strong> UI.</p>
-            <p data-lang="tr"><strong>Sıcak Mat-Seramik 3B</strong> tasarım dili (5 yüzey teması, sıcak kâğıt <code>#FAF6EE</code>, mat porselen ikonlar, hareketli seramik hemşire rehberi) ve tek dokunuşla açılan <strong>WCAG AAA Yüksek Kontrast</strong> (<code>&ge;7,02:1</code>) moduyla tasarlandı. Kişisel sağlık verisinde sıfır bulut, sıfır hesap, <strong>sunucusuz QR + NFC aile aktarımı</strong>, canlı kamera ilaç kutusu tanıma (renk/şekilden hap tahmini yasak), sözlük-kilitli sesli ilaç arama, 0-bayt çevrimdışı sesli okuma, etkileşim ve alerji ekranları, GPS-gizli nöbetçi eczane ve hazır <strong>TR / EN / Kürtçe (Kurmancî)</strong> arayüz.</p>
-          </div>
-          <div class="kv">
-            <div class="kv-title" data-lang="en">Verified Evidence &amp; Open Core</div>
-            <div class="kv-title" data-lang="tr">Doğrulanmış Kanıt ve Açık Çekirdek</div>
-            <p data-lang="en">Private TestFlight beta (v1.2.2) with <strong>414/414 tests passing</strong>, <strong>23,137 official drugs</strong> &amp; <strong>10,525 leaflets</strong> indexed offline. Local <strong>TÜBİTAK BİLGE 1B</strong> pilot: <strong>100% OCR verification</strong> (15/15 valid, 5/5 invalid rejected, <strong>0 false positives</strong>) with quote-anchored safety badges. <a href="https://github.com/umutcakici/sihhiye-open-core" target="_blank" rel="noopener noreferrer"><strong>Explore Sıhhiye Open Core on GitHub &rarr;</strong></a></p>
-            <p data-lang="tr">Kapalı TestFlight betasında (v1.2.2): <strong>414/414 test yeşil</strong>, <strong>23.137 resmî ilaç</strong> ve <strong>10.525 prospektüs</strong> çevrimdışı indekslenmiş. Yerel <strong>TÜBİTAK BİLGE 1B</strong> pilotu: <strong>%100 OCR doğrulama</strong> (15/15 doğru, 5/5 ret, <strong>0 yanlış pozitif</strong>) ve birebir alıntılı güvenlik rozetleri. <a href="https://github.com/umutcakici/sihhiye-open-core/blob/main/README.tr.md" target="_blank" rel="noopener noreferrer"><strong>GitHub'da Sıhhiye Open Core'u incele &rarr;</strong></a></p>
-          </div>
-        </div>
-        <div>
-          <div class="phone-pair">
-            <div class="shot-wrap light">
-              <img src="assets/sihhiye_v2_ceramic.jpg" alt="Sıhhiye v2 Warm Matte-Ceramic 3D Today screen">
-            </div>
-            <div class="shot-wrap light">
-              <img src="assets/sihhiye_v1_2_today.png" alt="Sıhhiye v1.2.2 WCAG AAA High-Contrast Today screen">
-            </div>
-          </div>
-          <div class="phone-pair" style="margin-top: 10px;">
-            <div class="shot-wrap light">
-              <img src="assets/sihhiye_v1_2_scan.png" alt="Sıhhiye human-in-the-loop medicine box confirmation screen">
-            </div>
-            <div class="shot-wrap light">
-              <img src="assets/sihhiye_v1_2_leaflet.png" alt="Sıhhiye large-text official leaflet screen">
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="stack-chips">
-        <span class="chip">Expo React Native</span>
-        <span class="chip" data-lang="en">Warm Matte-Ceramic 3D + WCAG AAA</span>
-        <span class="chip" data-lang="tr">Sıcak Mat-Seramik 3B + WCAG AAA</span>
-        <span class="chip" data-lang="en">Sovereign On-Device AI (BİLGE 1B)</span>
-        <span class="chip" data-lang="tr">Yerel Egemen AI (BİLGE 1B)</span>
-        <span class="chip" data-lang="en">Zero-Cloud · 414/414 Tests</span>
-        <span class="chip" data-lang="tr">Sıfır Bulut · 414/414 Test</span>
-        <span class="chip"><a href="https://github.com/umutcakici/sihhiye-open-core" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">GitHub: sihhiye-open-core</a></span>
-      </div>
-    </article>
-
-    <!-- PRODUCT DECISIONS -->
-    <article class="card">
-      <div class="card-head">
-        <div>
-          <h2 data-lang="en">Product Decisions and What I Cut Early</h2>
-          <h2 data-lang="tr">Ürün Kararları ve Erken Kesilenler</h2>
-          <div class="subline" data-lang="en">Judgment calls made while building and testing, including knowing what not to build</div>
-          <div class="subline" data-lang="tr">Geliştirme ve test sırasında verilen ürün kararları ve bilinçli olarak ertelenen işler</div>
-        </div>
-      </div>
-      <div class="cols-3">
-        <div class="mini-card">
-          <h3 data-lang="en">1. Met Users Inside Telegram</h3>
-          <h3 data-lang="tr">1. Kullanıcıyla Telegram'da Buluşmak</h3>
-          <p data-lang="en">Built a Telegram Mini App and channel bots for Popustomat instead of pushing early visitors to download a standalone app.</p>
-          <p data-lang="tr">İlk kullanıcıları ayrı uygulama indirmeye zorlamamak için Popustomat, Telegram Mini App ve kanal botlarıyla sunuldu.</p>
-        </div>
-        <div class="mini-card">
-          <h3 data-lang="en">2. Kept Sıhhiye Account-Free</h3>
-          <h3 data-lang="tr">2. Sıhhiye'de Kayıt Duvarını Kaldırmak</h3>
-          <p data-lang="en">Removed sign-up walls in Sıhhiye in favor of offline-first local storage and QR transfer so logging a dose takes one tap.</p>
-          <p data-lang="tr">İlaç kullanımında doz kaydını tek dokunuşa indirmek için Sıhhiye'de hesap ve giriş duvarı kaldırıldı; yerel depolama ve QR aktarım seçildi.</p>
-        </div>
-        <div class="mini-card">
-          <h3 data-lang="en">3. Held Back Extra Scope</h3>
-          <h3 data-lang="tr">3. Ek Kapsamı Bekletmek</h3>
-          <p data-lang="en">Held back a browser extension and extra regions until the core conversion loop proves itself.</p>
-          <p data-lang="tr">Çekirdek dönüşüm döngüsü kendini kanıtlayana dek tarayıcı eklentisi ve yeni bölge açılımları bekletildi.</p>
-        </div>
-      </div>
-    </article>
-
-    <footer>
-      <span data-lang="en">Umut Çakıcı · Belgrade, Serbia · umutcakicix@outlook.com · linkedin.com/in/umutxcakici · github.com/umutcakici</span>
-      <span data-lang="tr">Umut Çakıcı · Belgrad, Sırbistan · umutcakicix@outlook.com · linkedin.com/in/umutxcakici · github.com/umutcakici</span>
-      <span data-lang="en"><a href="https://bilge.gov.tr/license" target="_blank" rel="noopener noreferrer">Built with Bilge — bilge.gov.tr/license</a></span>
-      <span data-lang="tr"><a href="https://bilge.gov.tr/license" target="_blank" rel="noopener noreferrer">Bilge ile geliştirilmiştir — bilge.gov.tr/license</a></span>
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      var btns = document.querySelectorAll("[data-set-lang]");
-      var titles = {
-        en: "Umut Çakıcı — Projects and Automations",
-        tr: "Umut Çakıcı — Ürün ve Otomasyon Portföyü"
-      };
-      function applyLang(lang, persist) {
-        var next = lang === "tr" ? "tr" : "en";
-        document.documentElement.setAttribute("data-lang", next);
-        document.documentElement.lang = next;
-        document.title = titles[next];
-        for (var i = 0; i < btns.length; i++) {
-          var isMatch = btns[i].getAttribute("data-set-lang") === next;
-          btns[i].setAttribute("aria-pressed", isMatch ? "true" : "false");
-        }
-        if (persist) {
-          try { localStorage.setItem("umut_portfolio_lang", next); } catch (e) {}
-        }
-      }
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].addEventListener("click", function () {
-          applyLang(this.getAttribute("data-set-lang"), true);
-        });
-      }
-      applyLang(document.documentElement.getAttribute("data-lang") || "en", false);
-    })();
-  </script>
-</body>
-</html>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172b28;--accent:#006858;--line:#cdd7d0;--dim:#425850;background:#f8f9f5;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html[lang=en] span[lang=tr],html[lang=tr] span[lang=en],[hidden]{display:none!important}
+body{width:min(1180px,90%);margin:auto}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button,a{touch-action:manipulation}
+button{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit;min-height:44px}
+:focus-visible{outline:3px solid #2765dc;outline-offset:4px}
+.skip{position:absolute;top:-100px;background:white;padding:10px;z-index:2}.skip:focus{top:0}
+header,nav,.lang,footer,.tools,.switch{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:20px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+nav{gap:8px 20px;flex-wrap:wrap;font-size:15px;font-weight:600}
+header nav{margin-left:auto;margin-right:20px;gap:30px}
+header a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;color:var(--ink)}
+header a:hover{text-decoration:underline}
+.home{font-size:23px;letter-spacing:-.045em;font-weight:750}
+.lang,.switch{background:#e4ebe5;border-radius:24px;padding:3px;font-size:14px;font-weight:650}
+.lang a,.switch button{padding:0 15px;justify-content:center;border-radius:24px}
+[aria-current],[aria-pressed=true]{color:#fff;background:var(--ink)}
+.intro,.feature,.summary,.callout{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:6%}
+.intro{padding:48px 0 46px;grid-template-columns:1.2fr 1fr}
+small{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.06;letter-spacing:-.047em;text-wrap:balance}
+h1{font-size:clamp(38px,4.55vw,64px);margin-top:10px}
+p{color:var(--dim);text-wrap:pretty}
+.intro p{font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+h2{font-size:clamp(38px,4vw,54px);margin:11px 0 20px}
+h3{font-size:clamp(22px,2vw,28px);line-height:1.18;letter-spacing:-.03em}
+section{border-top:1px solid var(--line);padding:46px 0 60px}
+section p{font-size:17px}
+p+p{margin-top:14px}
+section nav{margin-top:22px}
+section nav a,footer nav a{padding:7px 0}
+.wide{min-width:0;display:grid;grid-template-columns:1fr;position:relative}
+.image{display:block;position:relative;cursor:zoom-in;border-radius:16px}
+.image img{display:block;width:100%;height:auto;border-radius:inherit;box-shadow:0 0 0 1px #17302422,0 8px 22px #1730240d}
+.image>span{position:absolute;right:8px;bottom:8px;border-radius:50%;width:32px;height:32px;background:#fff;color:var(--ink);text-align:center;line-height:31px;font-size:23px;box-shadow:0 1px 5px #0003}
+.image:hover>span{background:var(--accent);color:white}
+.wide figcaption{font-size:14px;min-height:44px;display:flex;align-items:center;margin:10px 0 0}
+.wide figcaption b{display:none}
+.switch{order:-1;justify-self:start;margin-bottom:14px}
+.switch button{min-height:38px}
+.callout{margin:34px 0;background:#e6efe9;border-radius:16px;padding:28px 32px;grid-template-columns:4fr 7fr}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.gallery .image{border-radius:20px}
+figcaption{font-size:15px;color:var(--dim);line-height:1.45;margin-top:18px}
+figcaption b{display:block;margin-bottom:5px;font-size:18px;color:var(--ink);letter-spacing:-.018em}
+.summary{align-items:start;margin-bottom:35px}
+.note,footer p{font-size:13px}
+.note{padding-bottom:24px}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;flex-wrap:wrap}
+dialog{color:white;width:96vw;max-width:none;height:96dvh;max-height:none;border:0;padding:0;border-radius:16px;background:#121b1a}
+dialog::backdrop{background:#131918ed}
+body:has(dialog[open]){overflow:hidden}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tools{gap:8px;justify-content:center;padding:8px}
+.tools button{font-size:23px;border-radius:50%;background:#2d403d;width:44px}
+#close{margin-left:auto}.viewer{overflow:auto;overscroll-behavior:contain;display:flex}
+.viewer img{margin:auto;max-height:100%;max-width:100%;cursor:zoom-in}
+.viewer.big img{cursor:zoom-out;max-width:none;max-height:none}
+dialog p{text-align:center;color:white;padding:14px;font-size:15px}
+@media(max-width:900px){
+.intro,.feature,.summary,.callout{gap:4%}
+header nav{gap:14px;margin:0 0 0 auto}
+.gallery{gap:18px}
+section p{font-size:16px}
+}
+@media(max-width:760px){
+body{width:91%}
+header{padding:12px 0;flex-wrap:wrap;gap:5px}
+header nav{order:3;width:100%;margin:0;justify-content:space-between;font-size:14px}
+.home{font-size:22px}
+.intro,.feature,.summary,.callout{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.intro{padding:27px 0}
+.intro p,section p{font-size:16px}
+h1{font-size:clamp(31px,8.7vw,42px)}h2{margin:8px 0 14px;font-size:36px}
+section{padding:28px 0 34px}
+.story{display:contents}
+.story p+p{margin:0;order:2}
+.story nav{margin:0;order:3}
+.story h2{margin:-10px 0 -6px}
+.switch{font-size:13px;margin-bottom:12px}
+.wide figcaption{min-height:0}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.gallery .image,.image{border-radius:12px}
+.image>span{width:26px;height:26px;line-height:26px;font-size:20px;bottom:5px;right:5px}
+figcaption{font-size:14px;margin-top:12px}
+figcaption b{font-size:16px}
+.callout{padding:19px;margin:20px 0 25px;gap:12px}
+.summary{margin-bottom:24px}
+footer{gap:12px}
+}
+</style></head>
+<body id="top"><a href="#main" class="skip"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
+<header><a href="#top" class="home">Umut Çakıcı</a><nav><a href="#popustomat">Popustomat</a><a href="#sihhiye">Sıhhiye</a><a href="https://github.com/umutcakici">GitHub ↗</a></nav>
+<div class="lang"><a href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a><a href="?lang=tr" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a></div></header>
+<main id="main"><div class="intro"><div><small><span lang="en">Belgrade, Serbia</span><span lang="tr">Belgrad, Sırbistan</span></small><h1><span lang="en">Product development &amp; automation</span><span lang="tr">Ürün geliştirme ve otomasyon</span></h1></div><p><span lang="en">I design user flows and guide development with Claude Code, Codex and Gemini. I test the results myself and decide what ships.</span><span lang="tr">Kullanıcı akışlarını tasarlıyor, Claude Code, Codex ve Gemini ile geliştirmeyi yönlendiriyorum. Sonucu kendim deniyor ve neyin yayımlanacağına karar veriyorum.</span></p></div>
+<section id="popustomat"><div class="feature"><div class="story"><small>01 &nbsp; / &nbsp; <span lang="en">Live web app · Serbia</span><span lang="tr">Canlı web uygulaması · Sırbistan</span></small><h2>Popustomat</h2>
+<p><span lang="en">I built Popustomat to track prices in Serbia on the web and in Telegram. Shoppers can compare today’s price with the previous low and set a target.</span><span lang="tr">Sırbistan’da web ve Telegram üzerinden fiyat takibi için Popustomat’ı geliştirdim. Kullanıcı bugünkü fiyatı önceki en düşük fiyatla karşılaştırıp bir hedef belirleyebiliyor.</span></p><p><span lang="en">I kept language and currency separate. An English speaker in Belgrade can check the price in dinars and see an estimate in euros.</span><span lang="tr">Dil ve para birimini ayrı tuttum. Belgrad’da arayüzü İngilizce kullanan biri fiyatı dinar cinsinden, yaklaşık karşılığını da avro olarak görebiliyor.</span></p><nav><a href="https://popustomat.com/"><span lang="en">Live site</span><span lang="tr">Canlı site</span> ↗</a><a href="https://t.me/Popustomat_bot"><span lang="en">Telegram Mini App</span><span lang="tr">Telegram Mini Uygulaması</span> ↗</a></nav></div>
+<div class="wide"><figure><a class="image" href="assets/storefront.png" data-index="0" aria-haspopup="dialog"><img src="assets/storefront.png" width="1440" height="960" alt="Desktop storefront. Four columns of offers, with store prices in dinars." data-alt="Masaüstü vitrini. Dört sütunlu vitrinde mağaza fiyatları dinar cinsinden."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Desktop storefront</span><span lang="tr">Masaüstü vitrini</span></b><span lang="en">Four columns of offers, with store prices in dinars.</span><span lang="tr">Dört sütunlu vitrinde mağaza fiyatları dinar cinsinden.</span></figcaption></figure><figure><a class="image" href="assets/history.png" data-index="1" aria-haspopup="dialog"><img src="assets/history.png" width="1440" height="960" alt="Price history. In one example, a headset dropped to 2,277 RSD from a previous low of 2,944 RSD." data-alt="Fiyat geçmişi. Örneğin bir kulaklığın önceki en düşük fiyatı 2.944 dinardı. Son kayıtta 2.277 dinara düştü."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Price history</span><span lang="tr">Fiyat geçmişi</span></b><span lang="en">In one example, a headset dropped to 2,277 RSD from a previous low of 2,944 RSD.</span><span lang="tr">Örneğin bir kulaklığın önceki en düşük fiyatı 2.944 dinardı. Son kayıtta 2.277 dinara düştü.</span></figcaption></figure><div class="switch" hidden><button aria-pressed="true"><span lang="en">Storefront</span><span lang="tr">Vitrin</span></button><button aria-pressed="false"><span lang="en">Price history</span><span lang="tr">Fiyat geçmişi</span></button></div></div></div>
+<div class="callout"><h3><span lang="en">How do I catch a bad translation?</span><span lang="tr">Hatalı çeviriyi nasıl yakalıyorum?</span></h3><p><span lang="en">I automated price collection and product title translation. If a translation changes a model code or a unit, the original title stays in place. That keeps a 50 mm part from appearing as a 50 cm part.</span><span lang="tr">Fiyat toplamayı ve ürün başlıklarının çevirisini otomatikleştirdim. Çeviri model kodunu ya da ölçü birimini değiştirirse özgün başlık kalıyor. Böylece 50 mm’lik bir parça 50 cm diye görünmüyor.</span></p></div>
+<div class="gallery"><figure><a class="image" href="assets/mobile.png" data-index="2" aria-haspopup="dialog"><img src="assets/mobile.png" width="750" height="1624" alt="Two currencies. On mobile, the dinar price stays visible above the euro estimate." data-alt="İki para birimi. Mobilde dinar fiyatının altında yaklaşık avro karşılığı görünüyor."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Two currencies</span><span lang="tr">İki para birimi</span></b><span lang="en">On mobile, the dinar price stays visible above the euro estimate.</span><span lang="tr">Mobilde dinar fiyatının altında yaklaşık avro karşılığı görünüyor.</span></figcaption></figure><figure><a class="image" href="assets/target.png" data-index="3" aria-haspopup="dialog"><img src="assets/target.png" width="750" height="1624" alt="Target price. The TV costs 32,999 RSD. I saved a target of 29,600 RSD." data-alt="Hedef fiyat. Televizyon 32.999 dinar. Hedef fiyatı 29.600 dinar olarak kaydettim."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Target price</span><span lang="tr">Hedef fiyat</span></b><span lang="en">The TV costs 32,999 RSD. I saved a target of 29,600 RSD.</span><span lang="tr">Televizyon 32.999 dinar. Hedef fiyatı 29.600 dinar olarak kaydettim.</span></figcaption></figure><figure><a class="image" href="assets/preferences.png" data-index="4" aria-haspopup="dialog"><img src="assets/preferences.png" width="750" height="1624" alt="Language and currency. Here I chose Turkish, euros and the light theme independently." data-alt="Dil ve para birimi. Bu örnekte Türkçeyi, avroyu ve açık temayı ayrı ayrı seçtim."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Language and currency</span><span lang="tr">Dil ve para birimi</span></b><span lang="en">Here I chose Turkish, euros and the light theme independently.</span><span lang="tr">Bu örnekte Türkçeyi, avroyu ve açık temayı ayrı ayrı seçtim.</span></figcaption></figure><figure><a class="image" href="assets/services.png" data-index="5" aria-haspopup="dialog"><img src="assets/services.png" width="750" height="1624" alt="Flights from Belgrade. I kept the Air Serbia offer under Services, with an ad label and an external link." data-alt="Belgrad çıkışlı uçuşlar. Air Serbia teklifini Hizmetler’e koydum. Kartta reklam etiketi ve dış bağlantı var."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Flights from Belgrade</span><span lang="tr">Belgrad çıkışlı uçuşlar</span></b><span lang="en">I kept the Air Serbia offer under Services, with an ad label and an external link.</span><span lang="tr">Air Serbia teklifini Hizmetler’e koydum. Kartta reklam etiketi ve dış bağlantı var.</span></figcaption></figure></div></section>
+<section id="sihhiye"><div class="summary"><div><small>02 &nbsp; / &nbsp; <span lang="en">Mobile · Private beta</span><span lang="tr">Mobil · Kapalı beta</span></small><h2>Sıhhiye</h2><p><span lang="en">I designed Sıhhiye for older adults and their families to track medicines offline without an account.</span><span lang="tr">Sıhhiye’yi ileri yaştaki kişilerin ve ailelerinin hesap açmadan, çevrimdışı ilaç takibi yapabilmesi için tasarladım.</span></p></div><div><p><span lang="en">A search for one medicine can return several pack sizes. I added a check before scheduling a reminder. The user confirms the name and strength against the box in their hand.</span><span lang="tr">Aynı ilacı arayınca farklı boylarda kutular çıkabiliyor. Bu yüzden saat seçiminden önce bir kontrol ekledim. Kullanıcı, adı ve dozu elindeki kutuyla karşılaştırıp onaylıyor.</span></p><p><span lang="en">The mobile app is in private beta. The public repository includes the SQLite catalogue schema and a small text matching pilot. The pilot did not measure camera accuracy.</span><span lang="tr">Mobil uygulama kapalı betada. Açık depoda SQLite katalog şeması ve küçük bir metin eşleştirme pilotu var. Pilot, kamerayla tanıma başarısını ölçmedi.</span></p><nav><a href="https://github.com/umutcakici/sihhiye-open-core">Open Core ↗</a><a href="https://github.com/umutcakici/sihhiye-open-core/blob/main/schemas/medication_catalog_schema.sql"><span lang="en">SQLite schema</span><span lang="tr">SQLite şeması</span> ↗</a><a href="https://github.com/umutcakici/sihhiye-open-core/blob/main/benchmarks/bilge_1b_pilot_2026-12-14.md"><span lang="en">BİLGE 1B pilot</span><span lang="tr">BİLGE 1B pilotu</span> ↗</a></nav></div></div>
+<div class="gallery"><figure><a class="image" href="assets/search.png" data-index="6" aria-haspopup="dialog"><img src="assets/search.png" width="780" height="1688" alt="Similar names. One search returns packs of 20 and 30 tablets." data-alt="Benzer adlar. Aynı aramada 20 ve 30 tabletlik kutular çıkıyor."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Similar names</span><span lang="tr">Benzer adlar</span></b><span lang="en">One search returns packs of 20 and 30 tablets.</span><span lang="tr">Aynı aramada 20 ve 30 tabletlik kutular çıkıyor.</span></figcaption></figure><figure><a class="image" href="assets/leaflet.png" data-index="7" aria-haspopup="dialog"><img src="assets/leaflet.png" width="780" height="1688" alt="Package leaflet. The medicine page identifies the source of the leaflet and shows the active ingredient." data-alt="Kullanma talimatı. İlaç sayfasında talimatın kaynağı ve etken madde görünüyor."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Package leaflet</span><span lang="tr">Kullanma talimatı</span></b><span lang="en">The medicine page identifies the source of the leaflet and shows the active ingredient.</span><span lang="tr">İlaç sayfasında talimatın kaynağı ve etken madde görünüyor.</span></figcaption></figure><figure><a class="image" href="assets/confirmation.png" data-index="8" aria-haspopup="dialog"><img src="assets/confirmation.png" width="780" height="1688" alt="Check the box. The user compares the name and strength with the box before confirming." data-alt="Kutuyla karşılaştırma. Kullanıcı onay vermeden önce adı ve dozu kutudaki bilgilerle karşılaştırıyor."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Check the box</span><span lang="tr">Kutuyla karşılaştırma</span></b><span lang="en">The user compares the name and strength with the box before confirming.</span><span lang="tr">Kullanıcı onay vermeden önce adı ve dozu kutudaki bilgilerle karşılaştırıyor.</span></figcaption></figure><figure><a class="image" href="assets/schedule.png" data-index="9" aria-haspopup="dialog"><img src="assets/schedule.png" width="780" height="1688" alt="Reminder times. The web app lets people choose times. Notifications require the phone app." data-alt="Hatırlatma saatleri. Webde saat seçilebiliyor. Bildirim almak için telefon uygulaması gerekiyor."><span aria-hidden="true">⤢</span></a>
+ <figcaption><b><span lang="en">Reminder times</span><span lang="tr">Hatırlatma saatleri</span></b><span lang="en">The web app lets people choose times. Notifications require the phone app.</span><span lang="tr">Webde saat seçilebiliyor. Bildirim almak için telefon uygulaması gerekiyor.</span></figcaption></figure></div></section>
+<p class="note"><span lang="en">Live Popustomat site, captured 17 December 2026. Prices reflect that visit. Sıhhiye screens show test data from the local web build.</span><span lang="tr">Popustomat ekranları 17 Aralık 2026’da canlı siteden alındı. Fiyatlar o ana ait. Sıhhiye ekranları yerel web sürümünden, deneme verileriyle alındı.</span></p></main>
+<footer><nav><a href="https://github.com/umutcakici">GitHub ↗</a><a href="https://www.linkedin.com/in/umutxcakici/">LinkedIn ↗</a><a href="mailto:umutcakicix@outlook.com"><span lang="en">Email</span><span lang="tr">E-posta</span> ↗</a></nav><p><span lang="en">AI-assisted drafts, edited and checked.</span><span lang="tr">Yapay zekâ desteğiyle yazılan taslaklar düzenlendi ve kontrol edildi.</span> <a href="https://bilge.gov.tr/license"><span lang="en">Built with Bilge</span><span lang="tr">Bilge ile geliştirilmiştir</span> — https://bilge.gov.tr/license</a></p></footer>
+<dialog aria-labelledby="label"><div class="tools"><button id="prev">←</button><button id="next">→</button><button id="zoom">＋</button><button id="close">×</button></div><div class="viewer"><img alt=""></div><p id="label" aria-live="polite"></p></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const tr=document.documentElement.lang==='tr',t=(en,tu)=>tr?tu:en;
+if(tr){
+ document.title='Umut Çakıcı · Ürün geliştirme ve otomasyon';
+ $('meta[name=description]').content='Popustomat’ta fiyat takibi ve Sıhhiye’de ilaç kutusu kontrolü. Umut Çakıcı’nın ürün portföyü.';
+}
+for(const a of all('[hreflang]')){
+ if(a.hreflang===document.documentElement.lang)a.setAttribute('aria-current','page');
+ a.onclick=()=>a.hash=location.hash;
+}
+const buttons=all('.switch button'),panels=all('.wide figure');
+function pick(n){
+ panels.forEach((el,i)=>{el.hidden=i!==n;buttons[i].setAttribute('aria-pressed',String(i===n))});
+}
+buttons.forEach((el,i)=>el.onclick=()=>pick(i));
+pick(0);$('.switch').hidden=false;
+const pics=all('.image'), modal=$('dialog'), full=$('.viewer img'), viewer=$('.viewer');
+let current=0;
+function label(sel,text){$(sel).setAttribute('aria-label',text)}
+label('#prev',t('Previous image','Önceki görsel'));label('#next',t('Next image','Sonraki görsel'));label('#close',t('Close','Kapat'));
+function zoom(big){
+ viewer.classList.toggle('big',big);
+ $('#zoom').textContent=big?'−':'＋';
+ label('#zoom',big?t('Fit to window','Pencereye sığdır'):t('Full size','Tam boyut'));
+ viewer.scrollTo(0,0);
+}
+function show(i){
+ current=(i+pics.length)%pics.length;
+ const pic=pics[current].querySelector('img');
+ full.src=pic.src;full.alt=pic.alt;
+ $('#label').textContent=(current+1)+' / '+pics.length+' · '+pic.alt;
+ zoom(false);
+}
+pics.forEach((a,i)=>{
+ const img=a.querySelector('img');
+ if(tr)img.alt=img.dataset.alt;
+ a.setAttribute('aria-label',t('Enlarge ','Büyüt · ')+img.alt);
+ a.onclick=e=>{if(modal.showModal){e.preventDefault();show(i);modal.showModal()}};
+});
+$('#close').onclick=()=>modal.close();
+$('#prev').onclick=()=>show(current-1);$('#next').onclick=()=>show(current+1);
+full.onclick=$('#zoom').onclick=()=>zoom(!viewer.classList.contains('big'));
+modal.onclick=e=>{if(e.target===modal||e.target===viewer)modal.close()};
+modal.onkeydown=e=>{
+ if(viewer.classList.contains('big'))return;
+ if(e.key==='ArrowLeft')show(current-1);
+ if(e.key==='ArrowRight')show(current+1);
+};
+</script></body></html>
